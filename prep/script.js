@@ -3,6 +3,20 @@ const state = {
   searchTerm: "",
 };
 
+function fetchFilms() {
+  return fetch("https://api.tvmaze.com/shows/82/episodes").then(
+    function (data) {
+      return data.json();
+    }
+  );
+}
+
+fetchFilms().then(function(films){
+  // console.log(films)
+state.films = films;
+// console.log(state)
+});
+
 function createFilmTitle(film) {
   const filmTitle = document
     .getElementById("film-card")
