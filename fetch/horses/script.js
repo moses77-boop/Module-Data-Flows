@@ -1,4 +1,4 @@
-const url = "http://localhost:3000/api/horses/random";
+const url = "https://horse-netlify.netlify.app/api/horses/random";
 
 const message = document.getElementById("message");
 const imageEl = document.getElementById("horse-image");
@@ -36,7 +36,7 @@ async function getRandomHorse() {
   } catch (error) {
     console.error("Something went wrong:", error);
     message.textContent =
-      "Couldn't load a horse. Is the API running on port 3000?";
+      "Couldn't load a horse. The remote API requires Netlify access.";
   } finally {
     button.disabled = false;
   }
